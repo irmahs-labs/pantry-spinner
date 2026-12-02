@@ -1,9 +1,11 @@
 import { Hono } from "hono";
 import type { Context } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
 import { inTransaction } from "./db";
 import { env } from "./env";
+import { rateLimit } from "./rate-limit";
 import { loadVocab, readDemo, readVocab } from "./reference";
 import { whoIs } from "./session";
 import type { Account } from "./session";
@@ -39,6 +41,29 @@ api.use("*", async (c, next) => {
 
   return await next();
 });
+
+// Per visitor, a minute at a time: every request may ask the account service
+// or the database, and a save rewrites a whole pantry. The app saves one
+// change at a time, newest only, so a person never comes near either limit.
+api.use("*", rateLimit({ max: 300, windowMs: 60_000 }));
+
+api.use(
+  "*",
+  rateLimit({
+    counts: (method) => method !== "GET",
+    max: 120,
+    windowMs: 60_000,
+  })
+);
+
+// A pantry at its largest is far below this; anything bigger is not one.
+api.use(
+  "*",
+  bodyLimit({
+    maxSize: 5 * 1024 * 1024,
+    onError: (c) => c.json({ error: "That is too big to be a pantry." }, 413),
+  })
+);
 
 /** The signed-in account, or a 401 answer to return instead. */
 const requireAccount = async (

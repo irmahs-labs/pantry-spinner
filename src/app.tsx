@@ -17,6 +17,7 @@ import {
 } from "./engine/reel";
 import type { Triple } from "./engine/reel";
 import { FEATURES } from "./features";
+import { useEdgeMask } from "./lib/edge-mask";
 import { useCopy } from "./lib/language";
 import { useRemoteSync } from "./lib/use-remote-sync";
 import { AddIngredient } from "./screens/add-ingredient";
@@ -169,6 +170,7 @@ const App = () => {
 
   const timers = useRef<number[]>([]);
   const t = useCopy(COPY);
+  const navRow = useEdgeMask<HTMLElement>();
 
   useEffect(() => {
     const pending = timers.current;
@@ -304,7 +306,12 @@ const App = () => {
       <div className="shell">
         <aside className="sidebar">
           <div className="sidebar__sub">{t.inPantry(state.pantry.length)}</div>
-          <nav className="stack" style={{ gap: 6 }} aria-label={t.main}>
+          <nav
+            className="stack edge-mask"
+            style={{ gap: 6 }}
+            aria-label={t.main}
+            ref={navRow}
+          >
             {nav.map(([key, label, count]) => (
               <button
                 key={key}

@@ -33,7 +33,14 @@ export const ThemeToggle = () => {
       aria-label={t.switchTo(t[next])}
       onClick={() => chooseTheme(next)}
     >
-      <Icon d={next === "dark" ? MOON : SUN} size={16} />
+      <span className="icon-swap">
+        <span data-off={next === "dark" ? undefined : ""}>
+          <Icon d={MOON} size={16} />
+        </span>
+        <span data-off={next === "dark" ? "" : undefined}>
+          <Icon d={SUN} size={16} />
+        </span>
+      </span>
       {t[next]}
     </button>
   );

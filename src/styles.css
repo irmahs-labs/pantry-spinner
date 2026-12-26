@@ -165,7 +165,25 @@ button {
   background: var(--header);
   border-bottom: var(--line);
 }
+/* The way back to irmahs.dev: its gecko behind a back arrow */
+.home-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 8px 0 10px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--text);
+}
+.home-link:hover {
+  background: var(--panel);
+  color: var(--text);
+}
 .app-header__home {
+  margin-right: auto;
   display: flex;
   align-items: center;
   gap: 12px;

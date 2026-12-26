@@ -5,6 +5,7 @@ import { APP_NAME } from "../lib/brand";
 import { useCopy } from "../lib/language";
 import { AccountButton } from "./account-button";
 import { PantryIcon } from "./app-icon";
+import { HomeLink } from "./home-link";
 import { LanguageToggle } from "./language-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -23,7 +24,7 @@ interface HeaderProps {
 }
 
 /**
- * Cute Matcha's app Header: the icon, the app's name with "by Irma HS"
+ * Cute Matcha's app Header: the way back to irmahs.dev, the icon, the app's name with "by Irma HS"
  * under it, then the language pill, the theme toggle and the account pill
  * at the end.
  */
@@ -39,6 +40,7 @@ export const Header = ({ account, onHome, children }: HeaderProps) => {
 
   return (
     <header className="app-header">
+      <HomeLink />
       <a href="/" className="app-header__home" onClick={goHome}>
         <PantryIcon />
         <span>

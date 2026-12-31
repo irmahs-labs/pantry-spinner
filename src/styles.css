@@ -191,7 +191,7 @@ button {
   color: var(--text);
   text-decoration: none;
 }
-.app-header__home svg {
+.app-header__home > img {
   flex: none;
 }
 .app-header__name {
